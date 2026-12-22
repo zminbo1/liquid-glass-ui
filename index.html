@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>液态玻璃组件集</title>
+<meta name="claude:search" content="液态玻璃（Liquid Glass）前端组件库与展示页，用 WebGL 实时计算折射、色散和高光。每一屏都是满屏场景，玻璃从巨大的标题上滑过，场景之间是会折射的液面。包含六十多个可操作的组件：标签栏、放大镜、弹窗、命令面板、滚轮选择器、旋钮、图表、可拖动窗口等，可在线预览、复制代码和复制给 AI 的提示词。风格接近 macOS 液态玻璃界面，UI kit、设计系统、glassmorphism 组件库。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="lib/lg.css"><link rel="stylesheet" href="demo/demo.css"></head><body>
+<!-- 展示页。带 data-use="组件标识" 的空位由 demo/demo.js 从 lib/catalog.js 填入标准代码 -->
+<nav class="top" data-base="20" aria-label="页面导航">
+  <div class="lg-seg" data-g="bar" id="topseg"><a href="#nav">导航</a><a href="#lens">镜片</a><a href="#overlay">浮层</a><a href="#scroll">滚动</a><a href="#controls">控件</a><a href="#data">数据</a><a href="#containers">容器</a><a href="#desk">桌面</a><a href="#kit">组件库</a></div>
+  <button class="lg-btn now" data-g="bar" data-open="#jump"><span id="nowt">液态玻璃</span><svg data-i="updown"></svg></button>
+  <button class="lg-ic" data-g="bar" data-open="#tune" aria-label="调校玻璃材质" data-tip="调校材质"><svg data-i="tune"></svg></button>
+</nav>
+
+<header class="hero" data-scene="first" data-art="pleats" data-seed="0" id="hero">
+  <h1>液态玻璃</h1>
+  <div data-group="drop" data-k="70"><i class="blob" id="b1" data-s></i><i class="blob" id="b2" data-s></i><i class="blob" id="b3" data-s></i><i class="blob" id="b0" data-s></i></div>
+  <div class="foot"><p>一套真正会折射的界面组件。拖动玻璃，让它们靠近、相融，再分开。</p><div class="lg-wrap"><a class="lg-btn" data-g="btn" href="#kit">打开组件库</a><button class="lg-btn" data-g="btn" data-open="#tune"><svg data-i="tune"></svg>调校材质</button></div></div>
+</header>
+<main>
+<section class="sc" id="nav" data-scene data-art="dunes" data-seed="0"><div class="inner"><h2 class="big">导航</h2><p class="lead">按住标签左右拖，镜片会鼓起、拉伸，经过的图标在镜片边缘弯折。</p>
+<div class="bento">
+  <div class="s4 free" data-use="button-group"></div><div class="s4 free" data-use="segmented"></div><div class="s4 free" data-use="breadcrumb"></div>
+  <div class="s3 free tall" data-use="rail"></div><div class="s6 free tall" data-use="tabbar"></div><div class="s3 free tall" data-use="fab"></div>
+  <div class="s4 free" data-use="pagination"></div><div class="s4 free" data-use="steps"></div><div class="s4 free" data-use="dots"></div>
+  <div class="s12 free" data-use="dock" style="min-height:210px;justify-content:flex-end"></div>
+</div></div></section>
+
+<section class="sc" id="lens" data-scene data-art="paper"><div class="inner"><h2 class="big">镜片</h2><p class="lead">拖动镜片读字看图。放大后的内容按倍率重新绘制，笔画依旧锐利。</p>
+<div class="read" id="read" data-ss="2" data-clip><div class="tx"><h3>光为什么会拐弯</h3>
+  <p>光在真空里最快，进入玻璃后慢下来，大约只剩三分之二。斜着射入时，波前的一侧先减速，整束光便转了方向。</p>
+  <p>1621 年，斯涅尔找到了其中的规律：入射角与折射角的正弦之比，恰好等于两种介质的折射率之比。常见玻璃的折射率约为 1.5。</p>
+  <p>平整的玻璃几乎不改变你看到的东西。只有在表面弯曲的地方，像水滴的边缘、镜片的斜面，画面才会被压缩、翻转、拉出彩色的细边。</p>
+  <p>彩边来自色散：蓝光的折射率略高于红光，偏折得更多一点，于是白色边缘被分成几层颜色。</p></div><div class="pic" data-art="arcs" data-seed="0.13"></div>
+  <div class="lg-loupe" id="loupe" data-zoom="1.7" data-at=".28,.48" style="width:240px;height:240px"></div>
+  <div class="zoom" data-g="bar"><svg data-i="search"></svg><span class="lg-slider" data-min="1.2" data-max="3" data-step="0.05" data-value="1.7" id="zoom" aria-label="放大倍率"></span><span id="zoomv">1.7×</span></div></div>
+<div class="bento" style="margin-top:64px"><div class="s12 free wide" data-use="compare"></div></div>
+</div></section>
+
+<section class="sc" id="overlay" data-scene data-art="balls" data-seed="0.30"><div class="inner"><h2 class="big">浮层</h2><p class="lead">内容越重要，玻璃越厚、越不透明。临时的菜单和提示则更轻，用完就走。</p>
+<div class="bento">
+  <div class="s7 full sub"><div class="free" data-use="alert"></div><div class="free" data-use="prompt"></div><div class="free" data-use="sheet"></div><div class="free" data-use="drawer"></div><div class="free" data-use="command"></div><div class="free" data-use="popover"></div><div class="free" data-use="menu"></div><div class="free" data-use="context"></div><div class="free" data-use="tooltip"></div><div class="free" data-use="toast"></div></div>
+  <div class="s5 full col"><div class="lg-menu" data-g="panel" role="menu" aria-label="菜单示例"><button data-f><svg data-i="copy"></svg>拷贝<span class="k">⌘C</span></button><button data-f><svg data-i="share"></svg>共享…</button><button data-f><svg data-i="pen"></svg>重新命名</button><button data-f><svg data-i="star"></svg>加入收藏<span class="k">⌘D</span></button><hr data-f><button data-f class="lg-bad"><svg data-i="trash"></svg>移到废纸篓</button></div>
+    <div class="lg-note" data-g="panel"><span class="lg-av" data-f style="background-color:#1b49e0"><svg data-i="cal"></svg></span><div><b>设计评审</b><p>15 分钟后开始，三楼靠窗会议室</p></div></div><div class="lg-note" data-g="panel"><span class="lg-av" data-f style="background-color:#e0451b"><svg data-i="msg"></svg></span><div><b>林夏</b><p>新版图标我放到共享文件夹了，有空看看</p></div></div></div>
+</div></div></section>
+
+<section class="sc" id="scroll" data-scene data-art="blinds" data-seed="0.2"><div class="inner"><h2 class="big">滚动</h2><p class="lead">内容铺满整个窗口，侧栏、工具栏和滚动条浮在上面，画面从玻璃下穿过。</p>
+<div class="lib" data-f><div class="lg-scroll" data-top="84"><div class="vw" id="view" tabindex="0" aria-label="图库内容"><h3>图库</h3><p class="lg-mut">程序生成的示例画面</p><h4>精选</h4><div class="row2" data-clip id="row2"></div><h4>最近添加</h4><div class="tiles" id="tiles"></div></div></div>
+  <aside class="side" data-g="panel"><span class="lt" aria-hidden="true"><i data-f style="background-color:#ff5f57"></i><i data-f style="background-color:#febc2e"></i><i data-f style="background-color:#28c840"></i></span><button data-f aria-current="true"><svg data-i="image"></svg>图库</button><button data-f><svg data-i="star"></svg>个人收藏</button><button data-f><svg data-i="lib"></svg>相簿</button><button data-f><svg data-i="map"></svg>地点</button><button data-f><svg data-i="trash"></svg>最近删除</button></aside>
+  <div class="wb"><div class="lg-pill" data-g="btn"><button class="lg-ic" id="rl" aria-label="精选向左"><svg data-i="left"></svg></button><button class="lg-ic" id="rr" aria-label="精选向右"><svg data-i="right"></svg></button></div><button class="lg-ic" data-g="btn" id="toTop" aria-label="回到顶部"><svg data-i="up"></svg></button></div></div>
+<div class="bento" style="margin-top:70px"><div class="s12 free wide" data-use="carousel"></div><div class="s6 full box" data-g="panel" data-use="wheel"></div><div class="s6 full box" data-g="panel" data-use="scroll"></div></div>
+</div></section>
+
+<section class="sc" id="controls" data-scene data-art="water" data-seed="0.1"><div class="inner"><h2 class="big">控件</h2><p class="lead">静止时旋钮是实心的，按下去才化成玻璃，让你看清下面的刻度与颜色。</p>
+<div class="bento">
+  <div class="s5 free" data-use="button"></div><div class="s3 free" data-use="icon-button"></div><div class="s4 free" data-use="fader"></div>
+  <div class="s4 box" data-g="panel" data-use="field"></div><div class="s4 box" data-g="panel" data-use="switch,slider,range"></div><div class="s4 box" data-g="panel" data-use="dial"></div>
+  <div class="s4 box" data-g="panel" data-use="select,date,stepper"></div><div class="s4 box" data-g="panel" data-use="check,chips"></div><div class="s4 box" data-g="panel" data-use="textarea,tags"></div>
+  <div class="s4 box" data-g="panel" data-use="otp,rating"></div><div class="s4 box" data-g="panel" data-use="hue,flat"></div><div class="s4 box" data-g="panel" data-use="drop"></div>
+</div></div></section>
+
+<section class="sc" id="data" data-scene data-art="silk" data-seed="0.62"><div class="inner"><h2 class="big">数据</h2><p class="lead">游标是一块会流动的镜片，停在最近的一天。图表只用一种强调色。</p>
+<div class="bento">
+  <div class="s8 full box" data-g="panel" data-use="chart"></div><div class="s4 box" data-g="panel" data-use="stat,avatars"></div>
+  <div class="s4 box" data-g="panel" data-use="bars"></div><div class="s4 box" data-g="panel" data-use="gauge"></div><div class="s4 box" data-g="panel" data-use="progress,ring"></div>
+  <div class="s5 full box" data-g="panel" data-use="table"></div><div class="s3 box" data-g="panel" data-use="loader,skeleton"></div><div class="s4 box" data-g="panel" data-use="empty,badge"></div>
+  <div class="s12 free wide" data-use="banner" style="min-height:90px"></div>
+</div></div></section>
+
+<section class="sc" id="containers" data-scene data-art="pleats" data-seed="0.9"><div class="inner"><h2 class="big">容器</h2><p class="lead">卡片用更厚的磨砂压住背景，文字对比度优先，折射只留在边缘。</p>
+<div class="bento">
+  <div class="s7 full box" data-g="panel" data-use="player"></div><div class="s5 full box" data-g="panel" data-use="list"></div>
+  <div class="s4 box" data-g="panel" data-use="calendar"></div><div class="s4 box" data-g="panel" data-use="accordion"></div><div class="s4 full box" data-g="panel" data-use="chat"></div>
+</div></div></section>
+
+<section class="desk" id="desk" data-scene data-art="silk" data-seed="0.15"><h2>桌面</h2>
+  <div class="area lg-desk">
+    <div class="lg-win w1" data-g="panel"><header>音乐</header><div data-raw="player" style="container-type:inline-size"></div></div>
+    <div class="lg-win w2" data-g="panel"><header>控制中心</header><div data-raw="fader"></div><div data-raw="switch" style="margin-top:12px"></div></div>
+    <div class="lg-win w3" data-g="panel"><header>便笺</header><label class="lg-area" data-f><textarea aria-label="便笺内容" style="height:120px">拖动标题栏移动窗口。
+点一下窗口，它会浮到最上面。</textarea></label></div>
+    <div class="lg-win w4" data-g="panel"><header>步数</header><div data-raw="bars"></div></div>
+  </div>
+  <div class="lg-dock" data-g="bar" data-base="16" id="dk" role="toolbar" aria-label="打开窗口"><button data-f style="background-color:#c23a5e" aria-label="音乐" data-tip="音乐"><svg data-i="music"></svg></button><button data-f style="background-color:#6a6f80" aria-label="控制中心" data-tip="控制中心"><svg data-i="tune"></svg></button><button data-f style="background-color:#a86400" aria-label="便笺" data-tip="便笺"><svg data-i="pen"></svg></button><button data-f style="background-color:#1b49e0" aria-label="步数" data-tip="步数"><svg data-i="chart"></svg></button></div>
+</section>
+
+<section class="sc" id="kit" data-scene data-art="paper"><div class="inner"><h2 class="big">组件库</h2><p class="lead">选一个组件，直接试用，复制代码，或者连同使用规则一起复制给其他 AI。</p>
+<div class="pick"><button class="lg-select" id="pick" aria-label="选择组件"></button></div>
+<div class="kit"><aside class="nav" data-g="panel"><label class="lg-field" data-f><svg data-i="search"></svg><input type="search" id="kq" placeholder="搜索组件" aria-label="搜索组件"></label><div class="lg-scroll"><div class="vw" id="klist"></div></div></aside>
+  <div><div class="stage" id="stage" data-clip><i data-art="silk" data-seed="0.4" id="sbg"></i><div class="live" id="live"></div><div class="lg-seg bg" data-g="bar" id="sseg" aria-label="预览背景"><button>绸缎</button><button>沙丘</button><button>水面</button><button>纸</button></div></div>
+    <div class="info"><div><h3 id="kn"></h3><p id="kd"></p></div><div class="lg-wrap"><button class="lg-flat" data-f id="cpAi">复制给 AI</button><button class="lg-flat lg-pri" data-f id="cpCode">复制代码</button></div></div>
+    <div class="src" data-f><pre tabindex="0" data-clip><code id="kcode"></code></pre></div></div></div>
+<p class="end">页面中的人名、日程、天气、曲目和数据均为示例内容</p></div></section>
+</main>
+
+<div id="tune" class="lg-pop" data-g="panel" data-keep hidden role="dialog" aria-label="调校玻璃材质"><div class="lg-row"><h3 class="lg-grow" style="font-size:18px;font-weight:640;width:auto">玻璃材质</h3><button class="lg-ic" data-close aria-label="关闭"><svg data-i="x"></svg></button></div>
+  <div class="lg-seg" data-f id="preset" aria-label="材质预设"><button>通透</button><button aria-selected="true">标准</button><button>磨砂</button></div><div id="knobs"></div><div class="lg-row"><span>主题色</span><div class="lg-hue lg-grow" id="hue" data-value="227" aria-label="主题色"></div></div></div>
+<div id="jump" class="lg-pop lg-menu" data-g="panel" hidden></div>
+<script src="lib/glass.js"></script><script src="lib/lg-ui.js"></script><script src="lib/catalog.js"></script><script src="demo/demo.js"></script></body></html>

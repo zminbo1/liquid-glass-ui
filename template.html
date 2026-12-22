@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的页面</title>
+<link rel="stylesheet" href="lib/lg.css">
+<style>
+  /* 页面自己的布局写在这里。颜色请使用 --lg- 开头的变量 */
+  body{margin:0;background:var(--lg-bg);color:var(--lg-ink);font:16px/1.6 var(--lg-font)}
+  .page{position:relative;min-height:100svh;padding:110px max(20px,calc(50% - 560px)) 140px;color:#fff}
+  .page h1{font-size:clamp(48px,9vw,120px);line-height:1.05;font-weight:600;letter-spacing:-.03em;margin:0 0 40px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+  .bottom{position:fixed;left:0;right:0;bottom:20px;display:flex;justify-content:center;z-index:100}
+</style>
+</head>
+<body>
+<!-- 一个满屏场景。画面可选：pleats dunes arcs water balls blinds silk paper；data-seed 换一个数字就是另一张画面 -->
+<section class="page" data-scene="first" data-art="silk" data-seed="0.3">
+  <h1>早上好</h1>
+  <div class="cards">
+    <div class="lg-card" data-g="panel">
+      <h3>今天</h3>
+      <button class="lg-check" aria-checked="true">整理图标网格</button><br>
+      <button class="lg-check">回复设计评审意见</button>
+    </div>
+    <div class="lg-card" data-g="panel">
+      <h3>灯光</h3>
+      <div class="lg-row"><span class="lg-grow">客厅</span><button class="lg-switch" aria-checked="true" aria-label="客厅灯"></button></div>
+      <div class="lg-row"><svg data-i="sun"></svg><span class="lg-slider" id="light" data-value="60" aria-label="亮度"></span></div>
+    </div>
+    <div class="lg-card" data-g="panel">
+      <h3>本周步行</h3>
+      <div class="lg-bars" data-values="4,6,5,9,7,8,3" data-labels="一|二|三|四|五|六|日"></div>
+    </div>
+  </div>
+</section>
+<!-- 固定在页面上层的元素：写 data-base，数字比页面内容大即可 -->
+<nav class="bottom" data-base="20">
+  <div class="lg-seg lg-tabbar" data-g="bar" aria-label="主导航">
+    <button aria-selected="true"><svg data-i="home"></svg>首页</button>
+    <button><svg data-i="cal"></svg>日程</button>
+    <button><svg data-i="user"></svg>我的</button>
+  </div>
+</nav>
+<script src="lib/glass.js"></script>
+<script src="lib/lg-ui.js"></script>
+<script>
+  document.querySelector('#light').addEventListener('lg:change', e => LGUI.toast({ title: '客厅灯', text: '亮度 ' + e.detail.value + '%', icon: 'sun' }));
+</script>
+</body>
+</html>
