@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>列表加详情：邮件</title>
+<link rel="stylesheet" href="../dist/liquid-glass.css"><link rel="stylesheet" href="pattern.css">
+<style>
+.list{padding:8px!important;display:grid;gap:2px}.list button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:start;width:100%;padding:11px 12px;border-radius:calc(20px*var(--lg-rk));text-align:start;transition:background-color .15s}.list button:hover{background-color:var(--lg-fill)}.list b{display:block;font-weight:620;line-height:1.35}.list .t{font-weight:500;font-size:15px}.list .un{width:9px;height:9px;border-radius:5px;background-color:var(--lg-accent);margin:7px 0 0 auto}
+@media(min-width:768px){.list [aria-current=true]{background-color:var(--lg-fill2)}.mail{min-height:calc(100svh - 80px)}}
+.mail{display:flex;flex-direction:column;gap:18px}#body{flex:1;display:grid;gap:16px;align-content:start}#body p{font-size:17px;line-height:1.85;max-width:36em}@media(max-width:767px){.mail{min-height:calc(100svh - 150px)}}
+</style></head><body>
+<div class="lg-app" data-scene="first" data-art="water" data-seed="0.35">
+  <nav class="lg-nav" data-g="bar" data-base="20" aria-label="主导航">
+    <div class="hd"><span class="logo mini" data-f>信</span><span class="full">信箱</span></div>
+    <button aria-selected="true"><svg data-i="mail"></svg><span>收件箱</span><i class="dot" data-f>2</i></button>
+    <button><svg data-i="star"></svg><span>收藏</span></button>
+    <button><svg data-i="send"></svg><span>已发送</span></button>
+    <button><svg data-i="trash"></svg><span>废纸篓</span></button>
+    <div class="ft"><button class="lg-ic mini" aria-label="设置"><svg data-i="gear"></svg></button><button class="lg-flat full" data-f><svg data-i="gear"></svg>设置</button></div>
+  </nav>
+  <main class="lg-main"><div class="lg-two" id="two">
+    <div class="stack"><div class="head" style="margin:0"><h1 class="lg-h1">收件箱</h1><button class="lg-ic" data-g="btn" data-tint aria-label="写邮件"><svg data-i="pen"></svg></button></div>
+      <label class="lg-field" data-g="bar"><svg data-i="search"></svg><input type="search" placeholder="搜索邮件" aria-label="搜索邮件"></label>
+      <div class="lg-card list" data-g="panel" id="list"><button data-f data-detail aria-current="true"><span class="lg-av" data-f style="background-color:#1b49e0;border-radius:50%">林</span><span><b>林夏</b><b class="t">新版图标</b><span class="lg-mut lg-s">图标放到共享文件夹了，线宽统一成 1.7…</span></span><span class="lg-mut lg-s">14:20<i class="un" data-f></i></span></button><button data-f data-detail aria-current="false"><span class="lg-av" data-f style="background-color:#e0451b;border-radius:50%">设</span><span><b>设计周刊</b><b class="t">第 48 期：界面里的动效</b><span class="lg-mut lg-s">这一期我们聊聊什么时候该动，什么时候不该…</span></span><span class="lg-mut lg-s">11:05<i class="un" data-f></i></span></button><button data-f data-detail aria-current="false"><span class="lg-av" data-f style="background-color:#c23a5e;border-radius:50%">陈</span><span><b>陈屿</b><b class="t">周末去海边</b><span class="lg-mut lg-s">早上八点我来接你，记得带相机和薄毯子。…</span></span><span class="lg-mut lg-s">昨天</span></button><button data-f data-detail aria-current="false"><span class="lg-av" data-f style="background-color:#12131a;border-radius:50%">物</span><span><b>物业服务</b><b class="t">停水通知</b><span class="lg-mut lg-s">28 日 9:00 到 15:00 检修…</span></span><span class="lg-mut lg-s">昨天</span></button><button data-f data-detail aria-current="false"><span class="lg-av" data-f style="background-color:#5b86d6;border-radius:50%">航</span><span><b>航班提醒</b><b class="t">MF8512 登机口变更</b><span class="lg-mut lg-s">登机口由 12 改为 18，起飞时间不变…</span></span><span class="lg-mut lg-s">周二</span></button><button data-f data-detail aria-current="false"><span class="lg-av" data-f style="background-color:#a86400;border-radius:50%">苏</span><span><b>苏禾</b><b class="t">会议纪要</b><span class="lg-mut lg-s">三件事：定主题色、走查三端导航、补空状态…</span></span><span class="lg-mut lg-s">周一</span></button></div></div>
+    <article class="lg-card mail" data-g="panel"><div class="lg-row"><button class="lg-ic lg-back" aria-label="返回列表"><svg data-i="back"></svg></button><span class="lg-grow"></span><button class="lg-ic" aria-label="回复"><svg data-i="undo"></svg></button><button class="lg-ic" aria-label="收藏" data-hit="pulse"><svg data-i="star"></svg></button><button class="lg-ic" aria-label="删除" id="del"><svg data-i="trash"></svg></button></div>
+      <div id="body"></div><label class="lg-field" data-f><input type="text" placeholder="写回复" aria-label="写回复"><button class="lg-ic" aria-label="发送" id="send"><svg data-i="send"></svg></button></label></article>
+  </div></main>
+</div>
+<script src="../dist/liquid-glass.js"></script>
+<script>
+const mails = [['林夏', '新版图标', '图标放到共享文件夹了，线宽统一成 1.75，你看看有没有漏的。', '14:20', '#1b49e0'], ['设计周刊', '第 48 期：界面里的动效', '这一期我们聊聊什么时候该动，什么时候不该动。', '11:05', '#e0451b'], ['陈屿', '周末去海边', '早上八点我来接你，记得带相机和薄毯子。', '昨天', '#c23a5e'], ['物业服务', '停水通知', '28 日 9:00 到 15:00 检修水管，请提前储水。', '昨天', '#12131a'], ['航班提醒', 'MF8512 登机口变更', '登机口由 12 改为 18，起飞时间不变。', '周二', '#5b86d6'], ['苏禾', '会议纪要', '三件事：定主题色、走查三端导航、补空状态。', '周一', '#a86400']];
+const q = s => document.querySelector(s), bs = [...document.querySelectorAll('#list button')]; let k = 0;
+const show = (i, how) => { k = i; const [n, t, x, h, c] = mails[i]; bs.forEach((b, j) => b.setAttribute('aria-current', i === j)); bs[i].querySelector('.un')?.remove(); q('#body').innerHTML = `<h2 class="lg-h1" style="font-size:30px"></h2><div class="lg-row"><span class="lg-av" data-f style="background-color:${c};border-radius:50%"></span><div><b></b><p class="lg-mut lg-s" style="font-size:14px;line-height:1.4"></p></div></div><p></p><p>有问题随时回我。</p>`; q('#body h2').textContent = t; q('#body .lg-av').textContent = n[0]; q('#body b').textContent = n; q('#body .lg-s').textContent = '发给你，' + h; q('#body>p').textContent = x; if (how) LGMotion.stagger(q('#body').children, 'rise', { gap: 45, scale: .6 }); };
+show(0); bs.forEach((b, i) => b.onclick = () => show(i, true)); q('#send').onclick = () => LGUI.toast({ title: '已发送', text: '示例操作', icon: 'send' }); q('#del').onclick = () => { if (bs.length < 2) return; const b = bs.splice(k, 1)[0]; mails.splice(k, 1); LGMotion.play(b, 'shrink').then(() => LGMotion.flip(q('#list'), () => b.remove())); show(Math.min(k, bs.length - 1), true); if (innerWidth < 768) q('.lg-back').click(); };
+</script>
+</body></html>

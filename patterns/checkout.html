@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>结算流程</title>
+<link rel="stylesheet" href="../dist/liquid-glass.css"><link rel="stylesheet" href="pattern.css">
+<style>
+.one{--lg-navw:0px!important}.one .lg-main{padding-inline:max(var(--lg-gut),calc(50% - 520px));padding-top:18px;padding-bottom:40px}#wz{margin:14px auto 18px;width:max-content;max-width:100%}.ad{height:auto!important;padding:8px 0;align-items:flex-start!important}.ad b{display:block;font-weight:600;line-height:1.4}.sum .lg-row>i{width:54px;height:54px;border-radius:calc(15px*var(--lg-rk));flex:none}.sum .lg-row{margin-bottom:12px}.sum b{font-weight:600}.sum{align-self:start}@media(min-width:768px){.main{grid-template-columns:1.3fr 1fr}}
+</style></head><body>
+<div class="lg-app one" data-scene="first" data-art="water" data-seed="0.12">
+  <main class="lg-main">
+    <div class="lg-topbar"><button class="lg-ic" data-g="btn" aria-label="上一步" id="bk"><svg data-i="back"></svg></button><h1 class="lg-h1">结算</h1></div>
+    <div class="lg-wiz" data-g="bar" data-value="0" id="wz" aria-label="结算步骤"><button><b data-f>1</b><span>地址</span></button><i data-f></i><button><b data-f>2</b><span>付款</span></button><i data-f></i><button><b data-f>3</b><span>完成</span></button></div>
+    <div class="cols main"><div class="pages">
+        <section class="stack"><div class="lg-card" data-g="panel"><h3>收货地址</h3><div role="radiogroup" class="lg-col" aria-label="收货地址"><button class="lg-check ad" role="radio" data-name="ad" aria-checked="true"><span><b>苏禾　138 0000 0000</b><span class="lg-mut lg-s">厦门市思明区环岛路 18 号 3 单元 502</span></span></button><button class="lg-check ad" role="radio" data-name="ad"><span><b>公司</b><span class="lg-mut lg-s">厦门市湖里区创新路 6 号 12 楼前台</span></span></button></div></div>
+          <div class="lg-card" data-g="panel"><h3>配送时间</h3><div class="lg-chips" data-single aria-label="配送时间"><button aria-pressed="true">明天下午</button><button>周日上午</button><button>周日下午</button></div></div></section>
+        <section class="stack" hidden><div class="lg-card" data-g="panel"><h3>付款方式</h3><div role="radiogroup" class="lg-col" aria-label="付款方式"><button class="lg-check" role="radio" data-name="pay" aria-checked="true">微信支付</button><button class="lg-check" role="radio" data-name="pay">支付宝</button><button class="lg-check" role="radio" data-name="pay">余额，可用 ¥ 86</button></div></div><div class="lg-card" data-g="panel"><h3>输入支付密码</h3><div class="lg-keypad" data-total="6" id="pad" aria-label="支付密码"></div><p class="lg-mut lg-s" style="text-align:center;margin-top:14px">示例：输入任意 6 位，000000 会提示错误</p></div></section>
+        <section class="stack" hidden><div class="lg-card" data-g="panel"><div class="lg-result" id="ok"><b>付款成功</b><p class="lg-mut">明天下午送达</p></div><ul class="lg-timeline" style="margin-top:22px"><li class="on"><b>已付款</b><span>刚刚</span></li><li><b>商家备货</b><span>预计今天 18:00 前</span></li><li><b>送达</b><span>预计明天下午</span></li></ul></div></section></div>
+      <aside class="lg-card sum" data-g="panel"><h3>订单</h3><div class="lg-row"><i data-art="balls" data-seed="0.62"></i><div class="lg-grow"><b>海雾玻璃杯</b><p class="lg-mut lg-s">320 ml，1 只</p></div><span>¥ 128</span></div><div class="lg-row"><i data-art="water" data-seed="0.5"></i><div class="lg-grow"><b>浅水餐盘</b><p class="lg-mut lg-s">直径 21 cm，2 只</p></div><span>¥ 196</span></div><dl class="lg-desc" style="margin-top:12px"><div><dt>商品</dt><dd>¥ 324</dd></div><div><dt>运费</dt><dd>免运费</dd></div><div><dt>优惠</dt><dd>- ¥ 24</dd></div></dl><div class="lg-row" style="margin-top:12px"><b class="lg-grow">应付</b><span class="big" style="font-size:32px">¥ 300</span></div><button class="lg-flat lg-pri" data-f id="nx" style="width:100%;height:50px;margin-top:16px">去付款</button></aside></div>
+  </main>
+</div>
+<script src="../dist/liquid-glass.js"></script>
+<script>
+const ps = [...document.querySelectorAll('.pages section')], wz = document.querySelector('#wz'), nx = document.querySelector('#nx'), q = s => document.querySelector(s); let k = 0;
+const go = n => { if (n < 0 || n > 2 || n === k) return; const back = n < k; ps[k].hidden = true; k = n; ps[k].hidden = false; wz.lg.value = k; LGMotion.stagger(ps[k].children, back ? 'slide-right' : 'slide-left', { gap: 60 }); nx.hidden = k > 0; if (k === 2) q('#ok').lg.replay(); };
+nx.onclick = () => go(1); q('#bk').onclick = () => go(k - 1); wz.addEventListener('lg:change', e => { if (e.detail.value < k) go(e.detail.value); else wz.lg.value = k; });
+q('#pad').addEventListener('lg:change', e => { if (e.detail.value === '000000') { q('#pad').lg.error(); LGUI.toast({ title: '密码不对', text: '再试一次，或选择其他付款方式', icon: 'lock', color: '#c92a12' }); } else setTimeout(() => go(2), 280); });
+</script>
+</body></html>

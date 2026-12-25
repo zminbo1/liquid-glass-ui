@@ -1,0 +1,24 @@
+{
+  "usingComponents": {
+    "lg-icon": "/liquid-glass/icon/index",
+    "lg-card": "/liquid-glass/card/index",
+    "lg-button": "/liquid-glass/button/index",
+    "lg-switch": "/liquid-glass/switch/index",
+    "lg-segmented": "/liquid-glass/segmented/index",
+    "lg-tabbar": "/liquid-glass/tabbar/index",
+    "lg-navbar": "/liquid-glass/navbar/index",
+    "lg-popup": "/liquid-glass/popup/index",
+    "lg-dialog": "/liquid-glass/dialog/index",
+    "lg-toast": "/liquid-glass/toast/index",
+    "lg-field": "/liquid-glass/field/index",
+    "lg-slider": "/liquid-glass/slider/index",
+    "lg-check": "/liquid-glass/check/index",
+    "lg-stepper": "/liquid-glass/stepper/index",
+    "lg-chips": "/liquid-glass/chips/index",
+    "lg-cells": "/liquid-glass/cells/index",
+    "lg-ring": "/liquid-glass/ring/index",
+    "lg-skeleton": "/liquid-glass/skeleton/index",
+    "lg-empty": "/liquid-glass/empty/index",
+    "lg-swipe": "/liquid-glass/swipe/index"
+  }
+}

@@ -1,0 +1,1 @@
+<view class="custom-class s {{checked ? 'on' : ''}} {{press ? 'pr' : ''}}" bindtap="tap" bindtouchstart="dn" bindtouchend="up" bindtouchcancel="up" role="switch" aria-checked="{{checked}}" aria-label="{{label}}"><view class="k"></view></view>

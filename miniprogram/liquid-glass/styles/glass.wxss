@@ -1,0 +1,12 @@
+/* 轻量玻璃：半透明着色、背景模糊、上亮下柔的边缘高光、两层投影。
+   不支持 backdrop-filter 的旧机型，会显示为更不透明的底色，文字依旧清楚。 */
+.lg-g-panel,.lg-g-bar,.lg-g-btn{color:var(--lg-ink);box-shadow:inset 0 2rpx 0 var(--lg-rim),inset 0 0 0 1rpx var(--lg-rim2),0 24rpx 64rpx rgba(12,16,40,.17),0 4rpx 12rpx rgba(12,16,40,.09)}
+.lg-g-panel{background:var(--lg-win)}.lg-g-bar{background:var(--lg-win)}.lg-g-btn{background:var(--lg-win)}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+.lg-g-panel{background:var(--lg-g-panel);-webkit-backdrop-filter:var(--lg-b-panel);backdrop-filter:var(--lg-b-panel)}
+.lg-g-bar{background:var(--lg-g-bar);-webkit-backdrop-filter:var(--lg-b-bar);backdrop-filter:var(--lg-b-bar)}
+.lg-g-btn{background:var(--lg-g-btn);-webkit-backdrop-filter:var(--lg-b-btn);backdrop-filter:var(--lg-b-btn)}}
+.lg-g-tint{background:var(--lg-accent)!important;color:var(--lg-on)!important}
+.lg-press{transition:transform .35s cubic-bezier(.3,1.7,.5,1)}.lg-press-on{transform:scale(1.05)}
+.lg-row{display:flex;align-items:center;gap:24rpx}.lg-grow{flex:1;min-width:0}.lg-mut{color:var(--lg-ink2)}.lg-note-t{font-size:28rpx;line-height:1.45}
+.lg-h1{font-size:64rpx;line-height:1.12;font-weight:640;letter-spacing:-1rpx}.lg-h2{font-size:42rpx;line-height:1.3;font-weight:640}

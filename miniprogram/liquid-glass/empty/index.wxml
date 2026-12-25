@@ -1,0 +1,1 @@
+<view class="custom-class e"><view class="i lg-g-btn lg-m-condense"><lg-icon name="{{icon}}" size="64"></lg-icon></view><view class="t">{{title}}</view><view class="lg-mut">{{text}}</view><view class="a"><slot></slot></view></view>

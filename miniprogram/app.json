@@ -1,0 +1,15 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/home/index",
+    "pages/motion/index"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0a0b10"
+  },
+  "darkmode": false,
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,4 @@
+<view class="custom-class g {{glass ? 'lg-g-bar' : 'f'}}" id="g" bindtouchmove="mv" bindtouchend="end" bindtouchstart="st" bindtouchcancel="end" role="tablist">
+  <view class="l {{press ? 'pr' : ''}}" style="width:{{100 / items.length}}%;transform:translateX({{pos * 100}}%) {{press ? 'scale(1.06,1.2)' : ''}};transition:{{drag ? 'transform .08s linear' : 'transform .46s cubic-bezier(.3,1.35,.45,1)'}}"><view class="li"></view></view>
+  <view wx:for="{{items}}" wx:key="index" class="it {{index === value ? 'on' : ''}}" data-i="{{index}}" bindtap="tap" role="tab" aria-selected="{{index === value}}">{{item}}</view>
+</view>

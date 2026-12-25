@@ -1,0 +1,1 @@
+<view class="custom-class c lg-g-panel {{motion ? 'lg-m-' + motion : ''}} {{delay ? 'lg-d-' + delay : ''}}"><view wx:if="{{title}}" class="t">{{title}}</view><slot></slot></view>

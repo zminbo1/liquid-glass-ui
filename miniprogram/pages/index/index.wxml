@@ -1,0 +1,22 @@
+<view class="bg"></view><view class="o o1"></view><view class="o o2"></view>
+<lg-navbar title="液态玻璃" show="{{small}}"></lg-navbar>
+<view class="pg">
+  <view class="lg-h1 wt">液态玻璃</view>
+  <view class="lg-row"><lg-button glass type="primary" bindtap="open" data-k="sheet">底部面板</lg-button><lg-button glass bindtap="open" data-k="dialog">弹窗</lg-button><lg-button glass bindtap="toast">通知</lg-button></view>
+  <lg-segmented glass items="{{['日','周','月']}}" value="{{1}}"></lg-segmented>
+  <lg-card title="控件" motion="rise">
+    <view class="lg-row"><text class="lg-grow">自动亮度</text><lg-switch checked label="自动亮度"></lg-switch></view>
+    <view class="lg-row"><lg-icon name="sun"></lg-icon><lg-slider value="{{66}}" label="亮度"></lg-slider></view>
+    <view class="lg-row"><text class="lg-grow">份数</text><lg-stepper value="{{2}}" min="{{1}}"></lg-stepper></view>
+    <lg-check checked>记住这次选择</lg-check>
+    <lg-chips items="{{['全部','海边','城市','夜景']}}" value="{{['海边']}}"></lg-chips>
+  </lg-card>
+  <lg-card title="输入" motion="rise" delay="{{1}}"><lg-field icon="search" placeholder="搜索" clearable></lg-field><view style="height:20rpx"></view><lg-field icon="lock" placeholder="密码" password error="{{err}}"></lg-field><view style="height:28rpx"></view><lg-button type="primary" bindtap="check">提交</lg-button></lg-card>
+  <lg-cells items="{{cells}}"></lg-cells>
+  <lg-swipe actions="{{acts}}"><view><view style="font-weight:620">林夏</view><view class="lg-mut lg-note-t">向左滑动这一行</view></view></lg-swipe>
+  <lg-card title="进度与状态"><view class="lg-row" style="justify-content:space-around"><lg-ring value="{{ring}}"></lg-ring><lg-button bindtap="more">换个数值</lg-button></view><lg-skeleton rows="{{2}}"></lg-skeleton><lg-empty title="还没有收藏" text="看到喜欢的就点星标"></lg-empty></lg-card>
+</view>
+<lg-tabbar items="{{tabs}}" bind:change="tab"></lg-tabbar>
+<lg-popup show="{{sheet}}" title="共享" bind:close="shut" data-k="sheet"><lg-button type="primary" bindtap="shut" data-k="sheet">存储图片</lg-button></lg-popup>
+<lg-dialog show="{{dialog}}" title="要删除这份草稿吗？" content="它会从所有设备上移除，此操作无法撤销。" confirm-text="删除" danger bind:cancel="shut" bind:confirm="shut" data-k="dialog"></lg-dialog>
+<lg-toast id="toast"></lg-toast>

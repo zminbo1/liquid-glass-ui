@@ -1,0 +1,13 @@
+{
+  "appid": "touristappid",
+  "projectname": "liquid-glass-mini",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "./",
+  "setting": {
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "urlCheck": true
+  },
+  "libVersion": "3.3.4"
+}

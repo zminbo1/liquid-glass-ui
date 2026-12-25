@@ -1,0 +1,1 @@
+<view class="custom-class"><view wx:for="{{rows}}" wx:key="*this" class="r"><view class="c"></view><view class="lg-grow"><view class="l" style="width:46%"></view><view class="l" style="width:78%"></view></view></view></view>

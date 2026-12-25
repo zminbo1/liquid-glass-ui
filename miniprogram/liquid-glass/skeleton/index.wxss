@@ -1,0 +1,1 @@
+.r{display:flex;align-items:center;gap:28rpx;padding:16rpx 0;animation:sk 2s ease-in-out infinite}.c{width:100rpx;height:100rpx;border-radius:50%;background:var(--lg-fill2)}.l{height:26rpx;border-radius:13rpx;background:var(--lg-fill2);margin:14rpx 0}@keyframes sk{50%{opacity:.5}}

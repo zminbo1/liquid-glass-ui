@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "lg-popup": "../popup/index",
+    "lg-button": "../button/index"
+  }
+}

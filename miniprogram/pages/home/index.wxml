@@ -1,0 +1,6 @@
+<view class="bg"></view><view class="o o1"></view><view class="o o2"></view>
+<lg-navbar title="暖屋" back show="{{true}}" custom-class="wt"></lg-navbar>
+<view class="pg"><view class="wt"><view>厦门 19°</view><view class="lg-h1">晚上好，苏禾</view></view>
+  <view class="gd"><lg-card wx:for="{{devs}}" wx:key="name" motion="rise" delay="{{index}}"><view class="lg-row"><view class="av {{item.on ? 'on' : ''}}"><lg-icon name="{{item.icon}}"></lg-icon></view><view class="lg-grow"></view><lg-switch checked="{{item.on}}" label="{{item.name}}" data-i="{{index}}" bind:change="sw"></lg-switch></view><view style="font-weight:620;margin-top:24rpx">{{item.name}}</view><view class="lg-mut lg-note-t">{{item.on ? item.text : '已关闭'}}</view></lg-card></view>
+  <lg-card title="空调温度" motion="rise" delay="{{5}}"><view class="lg-row"><lg-icon name="temp"></lg-icon><lg-slider min="{{16}}" max="{{30}}" value="{{t}}" bind:input="temp" label="温度"></lg-slider><text style="font-weight:640;width:80rpx">{{t}}°</text></view></lg-card>
+</view>

@@ -1,0 +1,3 @@
+<button class="custom-class b {{type}} {{size}} {{glass ? (type === 'primary' ? 'lg-g-btn lg-g-tint' : 'lg-g-btn') : ''}} lg-press" hover-class="lg-press-on" hover-stay-time="90" disabled="{{disabled || loading}}" open-type="{{openType}}" bindgetphonenumber="fwd" bindgetuserinfo="fwd" bindcontact="fwd" bindchooseavatar="fwd" aria-label="{{label}}">
+  <view wx:if="{{loading}}" class="sp"></view><lg-icon wx:elif="{{icon}}" name="{{icon}}" size="40"></lg-icon><slot></slot>
+</button>

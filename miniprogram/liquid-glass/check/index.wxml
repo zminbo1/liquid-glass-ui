@@ -1,0 +1,1 @@
+<view class="custom-class c" bindtap="tap" role="{{radio ? 'radio' : 'checkbox'}}" aria-checked="{{checked}}"><view class="b {{radio ? 'r' : ''}} {{checked ? 'on' : ''}}"><view wx:if="{{radio && checked}}" class="d"></view><lg-icon wx:elif="{{checked}}" name="check" size="32" width="{{2.8}}"></lg-icon></view><view class="lg-grow"><slot></slot></view></view>

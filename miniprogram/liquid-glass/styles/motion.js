@@ -1,0 +1,3 @@
+/* 由 tokens/tokens.json 自动生成，请不要直接修改 */
+/* 各动画时长（毫秒），需要在动画结束后做事时使用 */
+module.exports = { duration: {"fade":533,"rise":533,"drop":533,"zoom":533,"slide-left":617,"slide-right":617,"condense":983,"unfold":533,"flip":617,"swing-in":983,"fade-out":533,"sink":533,"shrink":533,"evaporate":617,"shake":629,"nod":629,"pulse":750,"jelly":783,"hop":1467,"ring":1222}, spring: {"follow":{"k":420,"c":34,"name":"跟手","use":"旋钮、滑杆、拖动，紧贴手指"},"snappy":{"k":330,"c":26,"name":"轻快","use":"标签镜片、开关、菜单出现"},"standard":{"k":260,"c":24,"name":"标准","use":"默认选择，大多数进入和退出"},"gentle":{"k":190,"c":20,"name":"柔和","use":"大面积移动：页面、面板、通知"},"bouncy":{"k":170,"c":12,"name":"弹跳","use":"成功反馈、图标、少量点缀"},"liquid":{"k":60,"c":11,"name":"液态","use":"漂浮、融合、数字和进度变化"}} }

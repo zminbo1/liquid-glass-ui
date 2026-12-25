@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>个人主页</title>
+<link rel="stylesheet" href="../dist/liquid-glass.css"><link rel="stylesheet" href="pattern.css">
+<style>
+.cover{height:clamp(150px,26vw,260px);position:relative}.cover i{position:absolute;inset:0;border-radius:calc(34px*var(--lg-rk))}.who{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;align-items:center;margin:-54px 12px 0;padding:20px!important}.who>.lg-row{grid-column:1/-1}.who>.lg-row .lg-flat{flex:1}.nums{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);text-align:center}.nums b{display:block;font-size:25px;line-height:1.2;font-weight:640}.mid{display:grid;justify-items:center;margin:20px 0}
+@media(min-width:1024px){.who{grid-template-columns:auto 1fr auto auto;margin-inline:28px;padding:22px 28px!important}.who>.lg-row,.nums{grid-column:auto}.nums{gap:26px}}@media(max-width:480px){.lg-gallery{columns:2}}
+</style></head><body>
+<div class="lg-app" data-scene="first" data-art="dunes" data-seed="0.35">
+  <nav class="lg-nav" data-g="bar" data-base="20" aria-label="主导航">
+    <div class="hd"><span class="logo mini" data-f>取</span><span class="full">取景</span></div>
+    <button><svg data-i="home"></svg><span>首页</span></button>
+    <button><svg data-i="compass"></svg><span>发现</span></button>
+    <button><svg data-i="bell"></svg><span>动态</span></button>
+    <button aria-selected="true"><svg data-i="user"></svg><span>我的</span></button>
+    <div class="ft"><button class="lg-ic mini" aria-label="设置"><svg data-i="gear"></svg></button><button class="lg-flat full" data-f><svg data-i="gear"></svg>设置</button></div>
+  </nav>
+  <main class="lg-main">
+    <div class="cover"><i data-art="pleats" data-seed="0.6"></i></div>
+    <div class="lg-card who" data-g="panel"><span class="lg-av" data-f style="background-color:#1b49e0;border-radius:50%;width:92px;height:92px;font-size:36px;font-weight:620">苏</span><div class="lg-grow"><h1 class="lg-h1" style="font-size:30px">苏禾</h1><p class="lg-mut">拍海，也拍等海的人。厦门</p></div><div class="lg-row"><button class="lg-flat lg-pri" data-f id="fo">关注</button><button class="lg-ic" data-f style="background-color:var(--lg-fill)" aria-label="发消息"><svg data-i="msg"></svg></button></div>
+      <div class="nums"><div><b class="lg-num" data-value="128"></b><span class="lg-mut lg-s">作品</span></div><div><b class="lg-num" data-value="3420" id="fans"></b><span class="lg-mut lg-s">粉丝</span></div><div><b class="lg-num" data-value="216"></b><span class="lg-mut lg-s">关注</span></div></div></div>
+    <div class="mid"><div class="lg-seg" data-g="bar" id="tb" aria-label="内容"><button aria-selected="true">作品</button><button>收藏</button><button>足迹</button></div></div>
+    <div id="p0" class="lg-gallery"><button aria-label="落日"><i data-art="dunes" data-seed="0.7" style="height:190px"></i></button><button aria-label="浅水"><i data-art="water" data-seed="0.5" style="height:140px"></i></button><button aria-label="悬浮"><i data-art="balls" data-seed="0.8" style="height:220px"></i></button><button aria-label="绸缎"><i data-art="silk" data-seed="0.2" style="height:150px"></i></button><button aria-label="折扇"><i data-art="pleats" data-seed="0.75" style="height:200px"></i></button><button aria-label="圆弧"><i data-art="arcs" data-seed="0.9" style="height:160px"></i></button><button aria-label="夜潮"><i data-art="water" data-seed="0.15" style="height:210px"></i></button><button aria-label="窗影"><i data-art="blinds" data-seed="0.3" style="height:170px"></i></button><button aria-label="暮色"><i data-art="silk" data-seed="0.62" style="height:190px"></i></button></div>
+    <div id="p1" hidden class="lg-card" data-g="panel"><div class="lg-empty"><div class="em" data-g="btn"><svg data-i="star"></svg></div><b>还没有收藏</b><p class="lg-mut">看到喜欢的作品，点一下星标就会出现在这里。</p></div></div>
+    <div id="p2" hidden class="lg-card" data-g="panel"><h3>最近 16 周</h3><div class="lg-heat" data-total="112" aria-label="最近 16 周的拍摄天数"></div></div>
+  </main>
+</div>
+<script src="../dist/liquid-glass.js"></script>
+<script>
+const ps = [0, 1, 2].map(i => document.querySelector('#p' + i)); document.querySelector('#tb').addEventListener('lg:change', e => { ps.forEach((p, i) => p.hidden = i !== e.detail.value); LGMotion.play(ps[e.detail.value], 'fade'); });
+const fo = document.querySelector('#fo'); fo.onclick = () => { const on = fo.textContent === '关注'; fo.textContent = on ? '已关注' : '关注'; fo.classList.toggle('lg-pri', !on); LGMotion.play(fo, 'jelly'); document.querySelector('#fans').lg.value = on ? 3421 : 3420; };
+</script>
+</body></html>

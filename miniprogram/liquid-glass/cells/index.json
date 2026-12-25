@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "lg-icon": "../icon/index",
+    "lg-switch": "../switch/index"
+  }
+}

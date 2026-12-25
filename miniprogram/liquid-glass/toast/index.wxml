@@ -1,0 +1,1 @@
+<view class="custom-class t lg-g-panel {{open ? 'on' : ''}}" role="status"><view class="i"><lg-icon name="{{icon}}" size="42"></lg-icon></view><view class="lg-grow"><view class="b">{{title}}</view><view wx:if="{{text}}" class="lg-mut lg-note-t">{{text}}</view></view></view>

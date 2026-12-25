@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>我的页面</title>
-<link rel="stylesheet" href="lib/lg.css">
+<link rel="stylesheet" href="dist/liquid-glass.css">
 <style>
   /* 页面自己的布局写在这里。颜色请使用 --lg- 开头的变量 */
   body{margin:0;background:var(--lg-bg);color:var(--lg-ink);font:16px/1.6 var(--lg-font)}
-  .page{position:relative;min-height:100svh;padding:110px max(20px,calc(50% - 560px)) 140px;color:#fff}
+  .page{position:relative;min-height:100svh;padding:110px max(20px,calc(50% - 560px)) 140px;color:var(--lg-on-scene)}
   .page h1{font-size:clamp(48px,9vw,120px);line-height:1.05;font-weight:600;letter-spacing:-.03em;margin:0 0 40px}
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
   .bottom{position:fixed;left:0;right:0;bottom:20px;display:flex;justify-content:center;z-index:100}
@@ -18,7 +18,7 @@
 <!-- 一个满屏场景。画面可选：pleats dunes arcs water balls blinds silk paper；data-seed 换一个数字就是另一张画面 -->
 <section class="page" data-scene="first" data-art="silk" data-seed="0.3">
   <h1>早上好</h1>
-  <div class="cards">
+  <div class="cards" data-motion="rise" data-gap="60">
     <div class="lg-card" data-g="panel">
       <h3>今天</h3>
       <button class="lg-check" aria-checked="true">整理图标网格</button><br>
@@ -43,8 +43,7 @@
     <button><svg data-i="user"></svg>我的</button>
   </div>
 </nav>
-<script src="lib/glass.js"></script>
-<script src="lib/lg-ui.js"></script>
+<script src="dist/liquid-glass.js"></script>
 <script>
   document.querySelector('#light').addEventListener('lg:change', e => LGUI.toast({ title: '客厅灯', text: '亮度 ' + e.detail.value + '%', icon: 'sun' }));
 </script>

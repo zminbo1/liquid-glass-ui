@@ -1,0 +1,2 @@
+@import "./liquid-glass/index.wxss";
+page{background:#0c1240;color:var(--lg-ink);font-size:32rpx;line-height:1.6}

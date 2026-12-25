@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>智能家居首页</title>
+<link rel="stylesheet" href="../dist/liquid-glass.css"><link rel="stylesheet" href="pattern.css">
+<style>
+.devs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.dev{padding:16px!important;display:grid;gap:3px}.dev .lg-row{margin-bottom:12px}.dev b{font-weight:620}
+@media(max-width:380px){.dev .lg-switch{transform:scale(.86)}}@media(min-width:600px){.devs{grid-template-columns:repeat(3,1fr);gap:16px}.dev{padding:20px!important}}
+</style></head><body>
+<div class="lg-app" data-scene="first" data-art="dunes" data-seed="0.05">
+  <nav class="lg-nav" data-g="bar" data-base="20" aria-label="主导航">
+    <div class="hd"><span class="logo mini" data-f>暖</span><span class="full">暖屋</span></div>
+    <button aria-selected="true"><svg data-i="home"></svg><span>首页</span></button>
+    <button><svg data-i="grid"></svg><span>房间</span></button>
+    <button><svg data-i="bulb"></svg><span>场景</span></button>
+    <button><svg data-i="user"></svg><span>我的</span></button>
+    <div class="ft"><button class="lg-ic mini" aria-label="设置"><svg data-i="gear"></svg></button><button class="lg-flat full" data-f><svg data-i="gear"></svg>设置</button></div>
+  </nav>
+  <main class="lg-main">
+    <div class="head"><div style="margin-inline-end:auto"><p data-halo>12 月 25 日，厦门 19°</p><h1 class="lg-h1">晚上好，苏禾</h1></div><button class="lg-ic" data-g="btn" aria-label="通知" data-hit="ring"><svg data-i="bell"></svg></button></div>
+    <div class="cols wide">
+      <div class="stack">
+        <div class="lg-chips scroll-x" data-single aria-label="房间" style="flex-wrap:nowrap"><button aria-pressed="true">客厅</button><button>卧室</button><button>厨房</button><button>书房</button><button>阳台</button></div>
+        <div class="devs" data-motion="rise" data-gap="60"><div class="lg-card dev" data-g="panel"><div class="lg-row"><span class="lg-av" data-f style="background-color:var(--lg-accent);color:var(--lg-on)"><svg data-i="bulb"></svg></span><span class="lg-grow"></span><button class="lg-switch" aria-checked="true" aria-label="吸顶灯"></button></div><b>吸顶灯</b><span class="lg-mut lg-s">亮度 68%，暖光</span></div><div class="lg-card dev" data-g="panel"><div class="lg-row"><span class="lg-av" data-f style="background-color:var(--lg-accent);color:var(--lg-on)"><svg data-i="temp"></svg></span><span class="lg-grow"></span><button class="lg-switch" aria-checked="true" aria-label="空调"></button></div><b>空调</b><span class="lg-mut lg-s">制热，23°</span></div><div class="lg-card dev" data-g="panel"><div class="lg-row"><span class="lg-av" data-f style="background-color:var(--lg-fill2);color:var(--lg-ink)"><svg data-i="vol"></svg></span><span class="lg-grow"></span><button class="lg-switch" aria-checked="false" aria-label="音箱"></button></div><b>音箱</b><span class="lg-mut lg-s">已暂停</span></div><div class="lg-card dev" data-g="panel"><div class="lg-row"><span class="lg-av" data-f style="background-color:var(--lg-accent);color:var(--lg-on)"><svg data-i="door"></svg></span><span class="lg-grow"></span><button class="lg-switch" aria-checked="true" aria-label="门锁"></button></div><b>门锁</b><span class="lg-mut lg-s">已上锁，电量 82%</span></div><div class="lg-card dev" data-g="panel"><div class="lg-row"><span class="lg-av" data-f style="background-color:var(--lg-accent);color:var(--lg-on)"><svg data-i="wifi"></svg></span><span class="lg-grow"></span><button class="lg-switch" aria-checked="true" aria-label="路由器"></button></div><b>路由器</b><span class="lg-mut lg-s">14 台设备在线</span></div><div class="lg-card dev" data-g="panel"><div class="lg-row"><span class="lg-av" data-f style="background-color:var(--lg-fill2);color:var(--lg-ink)"><svg data-i="cloud"></svg></span><span class="lg-grow"></span><button class="lg-switch" aria-checked="false" aria-label="加湿器"></button></div><b>加湿器</b><span class="lg-mut lg-s">已关闭</span></div></div>
+      </div>
+      <div class="stack">
+        <div class="lg-card" data-g="panel"><div class="sec"><h3>空调温度</h3><span class="lg-badge ok" data-f><i data-f></i>制热中</span></div><div class="lg-row" style="justify-content:space-around"><div class="lg-dial" data-min="16" data-max="30" data-value="23" data-unit="°" aria-label="温度"></div><div class="lg-col"><button class="lg-flat lg-pri" data-f>自动</button><button class="lg-flat" data-f>睡眠</button></div></div></div>
+        <div class="lg-card" data-g="panel"><div class="sec"><h3>本周用电</h3><span class="lg-mut">共 46 度</span></div><div class="lg-bars" style="height:160px" data-values="6,7,5,8,9,7,4" data-labels="一|二|三|四|五|六|日"></div></div>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="../dist/liquid-glass.js"></script>
+<script>
+document.querySelectorAll('.dev .lg-switch').forEach(s => s.addEventListener('lg:change', e => { const a = s.closest('.dev').querySelector('.lg-av'); a.style.backgroundColor = e.detail.value ? 'var(--lg-accent)' : 'var(--lg-fill2)'; a.style.color = e.detail.value ? 'var(--lg-on)' : 'var(--lg-ink)'; LGMotion.play(a, 'jelly'); }));
+</script>
+</body></html>

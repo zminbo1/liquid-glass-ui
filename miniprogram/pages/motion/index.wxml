@@ -1,0 +1,4 @@
+<view class="bg"></view><view class="o o1"></view><view class="o o2"></view>
+<lg-navbar title="动画" back show="{{true}}" custom-class="wt"></lg-navbar>
+<view class="pg"><view class="st"><view class="lg-g-panel {{cls}}" style="padding:44rpx 56rpx;border-radius:60rpx"><view class="lg-h2">{{name}}</view><view class="lg-mut lg-note-t">{{use}}</view></view></view>
+  <lg-card><lg-chips single items="{{names}}" value="{{[name]}}" bind:change="go"></lg-chips></lg-card></view>

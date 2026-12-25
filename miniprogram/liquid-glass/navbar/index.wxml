@@ -1,0 +1,2 @@
+<view class="custom-class n" style="padding-top:{{top}}px;height:{{h}}px"><view class="r" style="width:{{side}}px"><view wx:if="{{back}}" class="bk lg-g-bar lg-press" hover-class="lg-press-on" bindtap="bk" role="button" aria-label="返回"><lg-icon name="left" size="42"></lg-icon></view></view><view class="t {{show ? 'on' : ''}}">{{title}}</view><view style="width:{{side}}px"></view></view>
+<view style="height:{{top + h}}px"></view>

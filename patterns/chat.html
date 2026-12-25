@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>聊天</title>
+<link rel="stylesheet" href="../dist/liquid-glass.css"><link rel="stylesheet" href="pattern.css">
+<style>
+.room{display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;height:calc(100svh - 136px)}@media(min-width:600px){.room{height:calc(100svh - 64px)}}.lg-chat{height:100%}.lg-chat .log{flex:1;padding:10px 4px 14px;justify-content:flex-end;min-height:0}.lg-chat .log p{font-size:16.5px}.lg-chat .lg-field{padding-left:6px}
+@media(max-width:599px){.lg-app:has(.lg-two.show)>.lg-nav{display:none}.lg-app:has(.lg-two.show) .room{height:calc(100svh - 40px)}.lg-app:has(.lg-two.show) .lg-main{padding-bottom:16px}}
+</style></head><body>
+<div class="lg-app" data-scene="first" data-art="balls" data-seed="0.30">
+  <nav class="lg-nav" data-g="bar" data-base="20" aria-label="主导航">
+    <div class="hd"><span class="logo mini" data-f>来</span><span class="full">来信</span></div>
+    <button aria-selected="true"><svg data-i="msg"></svg><span>聊天</span><i class="dot" data-f>2</i></button>
+    <button><svg data-i="user"></svg><span>通讯录</span></button>
+    <button><svg data-i="compass"></svg><span>发现</span></button>
+    <button><svg data-i="gear"></svg><span>我的</span></button>
+    <div class="ft"><button class="lg-ic mini" aria-label="设置"><svg data-i="gear"></svg></button><button class="lg-flat full" data-f><svg data-i="gear"></svg>设置</button></div>
+  </nav>
+  <main class="lg-main"><div class="lg-two" id="two">
+    <div class="stack"><div class="head" style="margin:0"><h1 class="lg-h1">聊天</h1><button class="lg-ic" data-g="btn" aria-label="发起聊天"><svg data-i="plus"></svg></button></div>
+      <div class="lg-cells" data-g="panel"><button data-detail style="min-height:70px"><span class="lg-av" data-f style="background-color:#c23a5e;border-radius:50%;width:46px;height:46px;font-weight:620">陈</span><span class="tx" style="flex:1"><b style="font-weight:620">陈屿</b><small>到了给你发位置</small></span><span class="lg-mut lg-s">14:22</span><span class="lg-badge num" data-f>2</span></button><i></i><button data-detail style="min-height:70px"><span class="lg-av" data-f style="background-color:#1b49e0;border-radius:50%;width:46px;height:46px;font-weight:620">设</span><span class="tx" style="flex:1"><b style="font-weight:620">设计小组</b><small>林夏：图标更新了</small></span><span class="lg-mut lg-s">13:40</span></button><i></i><button data-detail style="min-height:70px"><span class="lg-av" data-f style="background-color:#e0451b;border-radius:50%;width:46px;height:46px;font-weight:620">妈</span><span class="tx" style="flex:1"><b style="font-weight:620">妈妈</b><small>天冷多穿点</small></span><span class="lg-mut lg-s">昨天</span></button><i></i><button data-detail style="min-height:70px"><span class="lg-av" data-f style="background-color:#12131a;border-radius:50%;width:46px;height:46px;font-weight:620">拾</span><span class="tx" style="flex:1"><b style="font-weight:620">拾物客服</b><small>您的订单已发出</small></span><span class="lg-mut lg-s">周二</span></button><i></i><button data-detail style="min-height:70px"><span class="lg-av" data-f style="background-color:#a86400;border-radius:50%;width:46px;height:46px;font-weight:620">苏</span><span class="tx" style="flex:1"><b style="font-weight:620">苏禾</b><small>好的</small></span><span class="lg-mut lg-s">周一</span></button></div></div>
+    <section class="room"><div class="lg-topbar" data-g="bar" style="border-radius:calc(30px*var(--lg-rk));padding:4px 6px"><button class="lg-ic lg-back" aria-label="返回"><svg data-i="back"></svg></button><span class="lg-av" data-f style="background-color:#c23a5e;border-radius:50%;font-weight:620">陈</span><b style="font-weight:640">陈屿</b><span class="lg-grow"></span><button class="lg-ic" aria-label="语音通话"><svg data-i="phone"></svg></button><button class="lg-ic" aria-label="更多"><svg data-i="more"></svg></button></div>
+      <div class="lg-chat" id="chat"><div class="log"><p data-g="btn">周末去海边吗？</p><p class="me" data-g="btn" data-tint>去！几点出发</p><p data-g="btn">早上八点，我来接你</p><p data-g="btn">记得带相机，天气预报说有晚霞</p><p class="me" data-g="btn" data-tint>好，我再带一壶热茶</p><p data-g="btn">到了给你发位置</p></div>
+        <div class="bar" data-g="bar"><label class="lg-field" data-f><button class="lg-ic" aria-label="添加图片"><svg data-i="image"></svg></button><input type="text" placeholder="输入消息" aria-label="输入消息"><button class="lg-ic" aria-label="发送"><svg data-i="send"></svg></button></label></div></div></section>
+  </div></main>
+</div>
+<script src="../dist/liquid-glass.js"></script>
+<script>
+const chat = document.querySelector('#chat'), say = ['好呀', '那就这么定了', '哈哈，等你']; let i = 0;
+chat.addEventListener('lg:change', () => { const last = chat.querySelector('.log').lastElementChild; LGMotion.play(last, 'condense', { scale: .5 }); setTimeout(() => LGMotion.play(chat.lg.add(say[i++ % 3]), 'condense', { scale: .5 }), 1100); });
+document.querySelectorAll('[data-detail]').forEach(b => b.addEventListener('click', () => b.querySelector('.num')?.remove()));
+</script>
+</body></html>

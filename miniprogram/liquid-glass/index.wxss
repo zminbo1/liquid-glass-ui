@@ -1,0 +1,4 @@
+/* 液态玻璃小程序样式入口。在 app.wxss 里 @import 这一个文件 */
+@import "./styles/tokens.wxss";
+@import "./styles/motion.wxss";
+@import "./styles/glass.wxss";

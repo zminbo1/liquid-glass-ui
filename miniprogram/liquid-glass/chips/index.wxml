@@ -1,0 +1,1 @@
+<view class="custom-class w"><view wx:for="{{items}}" wx:key="index" class="c {{on[index] ? 'on' : ''}} lg-press" hover-class="lg-press-on" data-i="{{index}}" bindtap="tap" role="checkbox" aria-checked="{{on[index]}}">{{item}}</view></view>

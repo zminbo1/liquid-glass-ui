@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>登录</title>
+<link rel="stylesheet" href="../dist/liquid-glass.css"><link rel="stylesheet" href="pattern.css">
+<style>
+.wrap{min-height:100svh;display:grid;align-content:end;gap:30px;padding:60px 16px calc(env(safe-area-inset-bottom,0px) + 16px);color:var(--lg-on-scene)}
+header h1{font-size:clamp(84px,24vw,240px);line-height:1;font-weight:600;letter-spacing:-.05em}header p{font-size:20px;font-weight:500;margin-top:10px}
+form{padding:26px!important}form .lg-seg{display:flex}form [data-submit]{height:50px;border-radius:calc(25px*var(--lg-rk))}
+@media(min-width:600px){.wrap{align-content:center;justify-items:center;gap:40px}form{width:420px}header{text-align:center}}
+@media(min-width:1024px){.wrap{grid-template-columns:1.2fr auto;align-items:center;padding:60px 8vw}header{text-align:start}}
+</style></head><body>
+<div class="wrap" data-scene="first" data-art="pleats" data-seed="0.15">
+  <header data-motion="fade"><h1>海雾</h1><p data-halo>记录每一次去海边的路。</p></header>
+  <form class="lg-card lg-form" data-g="panel" data-motion="rise">
+    <h2 class="lg-h2">欢迎回来</h2>
+    <div class="lg-seg" data-f aria-label="登录方式" id="way"><button type="button">手机号</button><button type="button" aria-selected="true">邮箱</button></div>
+    <div><label class="lg-field" data-f><svg data-i="mail"></svg><input type="text" name="account" id="account" placeholder="邮箱" aria-label="邮箱" data-rule="required email"></label></div>
+    <div><label class="lg-field" data-f><svg data-i="lock"></svg><input type="password" name="password" placeholder="密码" aria-label="密码" data-rule="required min:8"><button type="button" class="lg-ic" data-eye aria-label="显示或隐藏密码"><svg data-i="eye"></svg></button></label></div>
+    <div class="lg-row"><button type="button" class="lg-check lg-grow" aria-checked="true">记住我</button><a href="#" class="lg-s lg-mut">忘记密码</a></div>
+    <button type="button" class="lg-flat lg-pri" data-f data-submit id="go">登录</button>
+    <p class="lg-s lg-mut" style="text-align:center">还没有账号？注册只要一分钟</p>
+  </form>
+</div>
+<script src="../dist/liquid-glass.js"></script>
+<script>
+const way = document.querySelector('#way'), acc = document.querySelector('#account');
+way.addEventListener('lg:change', e => { const phone = e.detail.value === 0; acc.placeholder = phone ? '手机号' : '邮箱'; acc.setAttribute('aria-label', acc.placeholder); acc.dataset.rule = phone ? 'required phone' : 'required email'; acc.value = ''; });
+document.querySelector('form').addEventListener('lg:submit', () => LGUI.toast({ title: '登录成功', text: '这是示例页面，没有真正登录', icon: 'check' }));
+</script>
+</body></html>

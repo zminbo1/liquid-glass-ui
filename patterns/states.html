@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>加载、空、出错</title>
+<link rel="stylesheet" href="../dist/liquid-glass.css"><link rel="stylesheet" href="pattern.css">
+<style>
+.one{--lg-navw:0px!important}.one .lg-main{padding-inline:max(var(--lg-gut),calc(50% - 360px));padding-top:30px}#box{margin-top:18px;min-height:460px;display:grid;align-content:center;padding:24px}#box:has(.lg-skelcard,.lg-refresh,.lg-banner){align-content:start}#st{display:flex}#st button{padding:0 10px}@media(min-width:600px){.one .lg-main{padding-top:60px}}
+</style></head><body>
+<div class="lg-app one" data-scene="first" data-art="pleats" data-seed="0.9">
+  <main class="lg-main"><div class="head"><h1 class="lg-h1">我的订单</h1></div>
+    <div class="lg-seg" data-g="bar" id="st" aria-label="页面状态"><button aria-selected="true">加载</button><button>内容</button><button>空</button><button>出错</button><button>断网</button></div>
+    <div class="lg-card" data-g="panel" id="box"></div></main>
+</div>
+<template data-k="0"><div class="lg-col" style="gap:22px"><div class="lg-skelcard"><i class="c"></i><i style="width:46%"></i><i style="width:78%"></i></div><div class="lg-skelcard"><i class="c"></i><i style="width:46%"></i><i style="width:78%"></i></div><div class="lg-skelcard"><i class="c"></i><i style="width:46%"></i><i style="width:78%"></i></div><div class="lg-skelcard"><i class="c"></i><i style="width:46%"></i><i style="width:78%"></i></div><div class="lg-skelcard"><i class="c"></i><i style="width:46%"></i><i style="width:78%"></i></div></div></template>
+<template data-k="1"><div class="lg-refresh" style="height:400px;background-color:transparent" id="rf"><div class="vw"><div class="lg-col"><div class="lg-row"><i data-art="balls" data-seed="0.62" style="width:52px;height:52px;border-radius:calc(15px*var(--lg-rk));flex:none"></i><div class="lg-grow"><b>海雾玻璃杯</b><p class="lg-mut lg-s">12 月 24 日，¥ 128</p></div><span class="lg-badge warn" data-f><i data-f></i>派送中</span></div><div class="lg-row"><i data-art="water" data-seed="0.5" style="width:52px;height:52px;border-radius:calc(15px*var(--lg-rk));flex:none"></i><div class="lg-grow"><b>浅水餐盘</b><p class="lg-mut lg-s">12 月 20 日，¥ 196</p></div><span class="lg-badge ok" data-f><i data-f></i>已送达</span></div><div class="lg-row"><i data-art="pleats" data-seed="0.4" style="width:52px;height:52px;border-radius:calc(15px*var(--lg-rk));flex:none"></i><div class="lg-grow"><b>折扇灯罩</b><p class="lg-mut lg-s">12 月 11 日，¥ 356</p></div><span class="lg-badge ok" data-f><i data-f></i>已送达</span></div><div class="lg-row"><i data-art="silk" data-seed="0.2" style="width:52px;height:52px;border-radius:calc(15px*var(--lg-rk));flex:none"></i><div class="lg-grow"><b>绸缎靠垫</b><p class="lg-mut lg-s">11 月 30 日，¥ 218</p></div><span class="lg-badge ok" data-f><i data-f></i>已送达</span></div><p class="lg-mut lg-s" style="text-align:center">按住列表向下拉可以刷新</p></div></div></div></template>
+<template data-k="2"><div class="lg-empty"><div class="em" data-g="btn"><svg data-i="cart"></svg></div><b>还没有订单</b><p class="lg-mut">买过的东西会出现在这里。</p><button class="lg-flat lg-pri" data-f style="margin-top:12px">去逛逛</button></div></template>
+<template data-k="3"><div class="lg-result" data-kind="bad"><b>订单没有加载出来</b><p class="lg-mut">服务器暂时没有响应，你的订单不受影响。</p><button class="lg-flat lg-pri" data-f style="margin-top:12px" id="re">重新加载</button></div></template>
+<template data-k="4"><div class="lg-col"><div class="lg-banner" data-f style="background-color:var(--lg-fill)"><svg data-i="wifi"></svg><span>网络已断开，下面是上次保存的内容。</span></div><div class="lg-row" style="padding:0 8px"><i data-art="balls" data-seed="0.62" style="width:52px;height:52px;border-radius:calc(15px*var(--lg-rk));flex:none"></i><div class="lg-grow"><b>海雾玻璃杯</b><p class="lg-mut lg-s">昨天 21:40 保存</p></div></div><div class="lg-row" style="padding:0 8px"><i data-art="water" data-seed="0.5" style="width:52px;height:52px;border-radius:calc(15px*var(--lg-rk));flex:none"></i><div class="lg-grow"><b>浅水餐盘</b><p class="lg-mut lg-s">昨天 21:40 保存</p></div></div></div></template>
+<script src="../dist/liquid-glass.js"></script>
+<script>
+const box = document.querySelector('#box'), st = document.querySelector('#st');
+const show = k => { box.replaceChildren(document.querySelector(`template[data-k="${k}"]`).content.cloneNode(true)); if (k === 1) LGMotion.stagger(box.querySelectorAll('.vw>.lg-col>*'), 'rise', { gap: 50 }); else LGMotion.play(box.firstElementChild, 'fade'); box.querySelector('#re')?.addEventListener('click', () => { st.lg.value = 0; show(0); setTimeout(() => { st.lg.value = 1; show(1); }, 1500); }); box.querySelector('#rf')?.addEventListener('lg:refresh', e => setTimeout(() => { e.detail.done(); LGUI.toast({ title: '已是最新', icon: 'check' }); }, 1300)); };
+show(0); st.addEventListener('lg:change', e => show(e.detail.value));
+</script>
+</body></html>

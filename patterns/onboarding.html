@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>新手引导页</title>
+<link rel="stylesheet" href="../dist/liquid-glass.css"><link rel="stylesheet" href="pattern.css">
+<style>
+.wrap{position:relative;min-height:100svh;display:grid;grid-template-rows:1fr auto;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 16px);color:var(--lg-on-scene)}
+.skip{position:absolute;right:16px;top:calc(env(safe-area-inset-top,0px) + 16px);z-index:2}.pic{position:relative}#drops i{position:absolute;border-radius:50%}
+.txt{display:grid;gap:26px;padding:28px 24px 22px!important}#copy{min-height:120px;display:grid;gap:8px;align-content:start}#next{min-width:110px;height:48px}
+@media(min-width:600px){.wrap{justify-items:center}.pic{width:100%}.txt{width:520px;margin-bottom:5vh}}@media(min-width:1024px){.wrap{grid-template:1fr/1.1fr 460px;align-items:center;gap:5vw;padding:40px 7vw}.pic{height:80vh}.txt{width:auto;margin:0;padding:36px 34px 28px!important}}
+</style></head><body>
+<div class="wrap" data-scene="first" data-art="silk" data-seed="0.28">
+  <button class="lg-btn lg-sm skip" data-g="btn">跳过</button>
+  <div class="pic" aria-hidden="true"><div data-group="drop" data-k="60" id="drops"><i data-s></i><i data-s></i><i data-s></i></div></div>
+  <div class="lg-card txt" data-g="panel"><div id="copy"><h1 class="lg-h1" id="t"></h1><p class="lg-mut" id="d"></p></div>
+    <div class="lg-row"><div class="lg-dots lg-grow" style="justify-content:flex-start;padding:0" data-total="3" data-value="0" id="dots" aria-label="第几步"></div><button class="lg-flat lg-pri" data-f id="next">下一步</button></div></div>
+</div>
+<script src="../dist/liquid-glass.js"></script>
+<script>
+const { spring, tick, $$ } = LGUI.helpers, q = s => document.querySelector(s);
+const pages = [['把零散的想法放在一起', '文字、照片、录音都能随手记下，之后再慢慢整理。'], ['它们会自己靠近', '相关的内容会自动聚到一起，像水滴一样。'], ['随时找得回来', '记得一个词就够了。所有设备上看到的都一样。']];
+/* 每一步的三颗液滴：中心 x、y 和直径，按画面宽高的比例 */
+const pos = [[[.24, .30, .42], [.76, .24, .27], [.60, .70, .36]], [[.33, .44, .46], [.68, .36, .36], [.54, .72, .32]], [[.50, .49, .74], [.50, .49, .30], [.50, .49, .20]]];
+let k = 0; const el = $$('#drops i'), sp = el.map((_, i) => pos[0][i].map(v => spring(v, 'liquid')));
+const show = n => { k = n; pos[k].forEach((p, i) => p.forEach((v, j) => sp[i][j].t = v)); q('#dots').lg.value = k; q('#next').textContent = k === 2 ? '开始使用' : '下一步'; const set = () => { q('#t').textContent = pages[k][0]; q('#d').textContent = pages[k][1]; LGMotion.stagger(q('#copy').children, 'slide-left', { gap: 70, scale: .5 }); }; set(); };
+tick(q('.pic'), (dt, now) => { const W = q('.pic').clientWidth, H = q('.pic').clientHeight, m = Math.min(W, H); el.forEach((e, i) => { const [x, y, d] = sp[i].map(s => s.step(dt)), D = d * m, a = LG.calm() ? 0 : now; e.style.cssText = `width:${D}px;height:${D}px;transform:translate(${x * W - D / 2 + Math.sin(a * .7 + i * 2) * 8}px,${y * H - D / 2 + Math.cos(a * .6 + i) * 9}px)`; }); });
+addEventListener('DOMContentLoaded', () => show(0)); q('#next').onclick = () => k < 2 ? show(k + 1) : LGUI.toast({ title: '欢迎', text: '示例到这里结束', icon: 'check' }); q('#dots').addEventListener('lg:change', e => show(e.detail.value)); q('.skip').onclick = () => show(2);
+</script>
+</body></html>

@@ -1,0 +1,1 @@
+<view class="custom-class s"><view class="b" bindtap="dec" role="button" aria-label="减少"><lg-icon name="minus" size="36"></lg-icon></view><view class="v">{{value}}</view><view class="b" bindtap="inc" role="button" aria-label="增加"><lg-icon name="plus" size="36"></lg-icon></view></view>
