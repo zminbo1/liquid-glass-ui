@@ -4,17 +4,17 @@
 <link rel="stylesheet" href="../dist/liquid-glass.css"><link rel="stylesheet" href="pattern.css">
 <style>
 .list{padding:8px!important;display:grid;gap:2px}.list button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:start;width:100%;padding:11px 12px;border-radius:calc(20px*var(--lg-rk));text-align:start;transition:background-color .15s}.list button:hover{background-color:var(--lg-fill)}.list b{display:block;font-weight:620;line-height:1.35}.list .t{font-weight:500;font-size:15px}.list .un{width:9px;height:9px;border-radius:5px;background-color:var(--lg-accent);margin:7px 0 0 auto}
-@media(min-width:768px){.list [aria-current=true]{background-color:var(--lg-fill2)}.mail{min-height:calc(100svh - 80px)}}
+@media(min-width:768px){.list [aria-current=true]{background-color:var(--lg-fill2)}.mail{align-self:start;position:sticky;top:24px;height:calc(100svh - 56px - var(--lg-navh))}#body{overflow:auto}}
 .mail{display:flex;flex-direction:column;gap:18px}#body{flex:1;display:grid;gap:16px;align-content:start}#body p{font-size:17px;line-height:1.85;max-width:36em}@media(max-width:767px){.mail{min-height:calc(100svh - 150px)}}
 </style></head><body>
 <div class="lg-app" data-scene="first" data-art="water" data-seed="0.35">
   <nav class="lg-nav" data-g="bar" data-base="20" aria-label="主导航">
-    <div class="hd"><span class="logo mini" data-f>信</span><span class="full">信箱</span></div>
+    <div class="hd">信箱</div>
     <button aria-selected="true"><svg data-i="mail"></svg><span>收件箱</span><i class="dot" data-f>2</i></button>
     <button><svg data-i="star"></svg><span>收藏</span></button>
     <button><svg data-i="send"></svg><span>已发送</span></button>
     <button><svg data-i="trash"></svg><span>废纸篓</span></button>
-    <div class="ft"><button class="lg-ic mini" aria-label="设置"><svg data-i="gear"></svg></button><button class="lg-flat full" data-f><svg data-i="gear"></svg>设置</button></div>
+    <div class="ft"><button class="lg-flat" data-f><svg data-i="gear"></svg>设置</button></div>
   </nav>
   <main class="lg-main"><div class="lg-two" id="two">
     <div class="stack"><div class="head" style="margin:0"><h1 class="lg-h1">收件箱</h1><button class="lg-ic" data-g="btn" data-tint aria-label="写邮件"><svg data-i="pen"></svg></button></div>

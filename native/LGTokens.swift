@@ -12,8 +12,8 @@ enum LG {
 
     enum Palette {
         static let bg = dyn(0xFFFFFFFF, 0xFF0A0B10)
-        static let paper = dyn(0xFFF7F5F0, 0xFF14151B)
-        static let win = dyn(0xFFFBFAF7, 0xFF17181F)
+        static let paper = dyn(0xFFFFFFFF, 0xFF14151B)
+        static let win = dyn(0xFFFFFFFF, 0xFF17181F)
         static let ink = dyn(0xFF12131A, 0xFFF5F5F8)
         static let ink2 = dyn(0xAD12131A, 0xB3F5F5F8)
         static let hair = dyn(0x2112131A, 0x26FFFFFF)

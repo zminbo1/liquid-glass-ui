@@ -81,12 +81,12 @@ LGUI.toast({ title: '已保存', text: '', icon: 'check' }); // 通知
 
 ## 三端布局
 
-整页用这个结构，导航会自己变形：手机是底部标签栏，平板是窄侧栏，电脑是带文字的侧栏。
+整页用这个结构，导航会自己变形：手机和平板是底部悬浮标签栏，电脑是左侧栏。不要在平板上放左侧导航。
 
 ```html
 <div class="lg-app" data-scene="first" data-art="silk" data-seed="0.3">
   <nav class="lg-nav" data-g="bar" data-base="20" aria-label="主导航">
-    <div class="hd"><span class="logo mini" data-f>拾</span><span class="full">拾物</span></div>
+    <div class="hd">拾物</div>                       <!-- 只在电脑显示 -->
     <button aria-selected="true"><svg data-i="home"></svg><span>首页</span></button>
     <button><svg data-i="user"></svg><span>我的</span></button>
   </nav>
@@ -94,7 +94,8 @@ LGUI.toast({ title: '已保存', text: '', icon: 'check' }); // 通知
 </div>
 ```
 
-- 断点只有两个：600px 和 1024px。不要另加
+- 断点：600px 起是平板，1200px 起且支持鼠标悬停的是电脑（横屏平板仍用底部导航）；内容分栏从 1024px 开始。不要另加
+- 自己算整屏高度时减去 `var(--lg-navh)`，它是底部导航占的高度，电脑上为 0
 - 列表加详情用 `lg-two`，列表项写 `data-detail`，详情里放 `lg-back` 按钮
 - 只在某端显示：`lg-only-phone`、`lg-hide-phone`、`lg-only-desktop`
 - 等宽卡片用 `lg-auto-grid`，`style="--min:260px"` 控制最小宽度
@@ -108,9 +109,9 @@ LGUI.toast({ title: '已保存', text: '', icon: 'check' }); // 通知
 |---|---|---|
 | `glass`（默认） | 真折射玻璃 | 展示、消费类、需要氛围的产品 |
 | `lite` | 半透明加模糊，不耗显卡 | 低端手机、长列表、内嵌网页 |
-| `flat` | 白底、细边、小圆角 | 工具、后台 |
-| `soft` | 暖灰底、柔和投影、大圆角 | 生活、健康、儿童 |
-| `pro` | 高对比、直角感、细边 | 专业工具、数据密集 |
+| `flat` | 纯白底、极轻投影、小圆角 | 工具、后台 |
+| `soft` | 纯白底、扩散的轻投影、大圆角 | 生活、健康、儿童 |
+| `pro` | 纯白底、细线、直角感 | 专业工具、数据密集 |
 
 显卡跟不上时会从 `glass` 自动换成 `lite`，触发 `lg:skin` 事件；写 `<html data-tier="full">` 可关闭。
 新增皮肤：在 `lib/lg.css` 的“皮肤”一节复制一段 `[data-skin=…]` 改变量，再运行 `node tools/build.js`。

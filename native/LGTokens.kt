@@ -26,8 +26,8 @@ class LGColors(
 object LG {
     val light = LGColors(
         bg = Color(0xFFFFFFFF),
-        paper = Color(0xFFF7F5F0),
-        win = Color(0xFFFBFAF7),
+        paper = Color(0xFFFFFFFF),
+        win = Color(0xFFFFFFFF),
         ink = Color(0xFF12131A),
         ink2 = Color(0xAD12131A),
         hair = Color(0x2112131A),

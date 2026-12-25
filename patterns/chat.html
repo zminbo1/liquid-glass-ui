@@ -3,17 +3,17 @@
 <title>聊天</title>
 <link rel="stylesheet" href="../dist/liquid-glass.css"><link rel="stylesheet" href="pattern.css">
 <style>
-.room{display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;height:calc(100svh - 136px)}@media(min-width:600px){.room{height:calc(100svh - 64px)}}.lg-chat{height:100%}.lg-chat .log{flex:1;padding:10px 4px 14px;justify-content:flex-end;min-height:0}.lg-chat .log p{font-size:16.5px}.lg-chat .lg-field{padding-left:6px}
+.room{display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;height:calc(100svh - 136px)}@media(min-width:600px){.room{height:calc(100svh - 56px - var(--lg-navh))}}.lg-chat{height:100%}.lg-chat .log{flex:1;padding:10px 4px 14px;justify-content:flex-end;min-height:0}.lg-chat .log p{font-size:16.5px}.lg-chat .lg-field{padding-left:6px}
 @media(max-width:599px){.lg-app:has(.lg-two.show)>.lg-nav{display:none}.lg-app:has(.lg-two.show) .room{height:calc(100svh - 40px)}.lg-app:has(.lg-two.show) .lg-main{padding-bottom:16px}}
 </style></head><body>
 <div class="lg-app" data-scene="first" data-art="balls" data-seed="0.30">
   <nav class="lg-nav" data-g="bar" data-base="20" aria-label="主导航">
-    <div class="hd"><span class="logo mini" data-f>来</span><span class="full">来信</span></div>
+    <div class="hd">来信</div>
     <button aria-selected="true"><svg data-i="msg"></svg><span>聊天</span><i class="dot" data-f>2</i></button>
     <button><svg data-i="user"></svg><span>通讯录</span></button>
     <button><svg data-i="compass"></svg><span>发现</span></button>
     <button><svg data-i="gear"></svg><span>我的</span></button>
-    <div class="ft"><button class="lg-ic mini" aria-label="设置"><svg data-i="gear"></svg></button><button class="lg-flat full" data-f><svg data-i="gear"></svg>设置</button></div>
+    <div class="ft"><button class="lg-flat" data-f><svg data-i="gear"></svg>设置</button></div>
   </nav>
   <main class="lg-main"><div class="lg-two" id="two">
     <div class="stack"><div class="head" style="margin:0"><h1 class="lg-h1">聊天</h1><button class="lg-ic" data-g="btn" aria-label="发起聊天"><svg data-i="plus"></svg></button></div>
